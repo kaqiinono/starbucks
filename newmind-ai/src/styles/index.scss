@@ -1,0 +1,142 @@
+@use "variables" as *;
+
+@use "./components/Popup/AdvancedSetting";
+@use "./components/Header";
+@use "./components/ModelConfig";
+@use "./components/HistorySidebar";
+@use "./components/Sidebar";
+@use "./components/Toast";
+@use "./components/Tooltip";
+@use "./components/InfoTooltip";
+@use "./components/ThemeSwitch";
+@use "./components/PopupWindow";
+@use "./components/PopupConfirm";
+@use "./components/Switch";
+@use "./components/CheckBox";
+@use "./components/Select";
+@use "./components/DropDown";
+@use "./components/Keymap";
+@use "./components/WindowControls";
+@use "./pages/Welcome";
+@use "./pages/Chat";
+@use "./memory-panel";
+@use "./overlay/Overlay";
+@use "./overlay/About";
+@use "./drawer/Settings";
+@use "./drawer/ProjectManagement";
+@use "./drawer/IntegrationMarket";
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 
+    'Ubuntu', 'Cantarell', 'Helvetica Neue', sans-serif;
+  font-size: 13px;
+  line-height: 1.6;
+  display: flex;
+  justify-content: center;
+  // Fully transparent background for SaaS effect
+  background: transparent;
+  color: var(--text);
+  :lang(ko) {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+}
+
+#root {
+  width: 100%;
+  height: 100vh;
+  // Add padding for macOS titlebar (hiddenInset style)
+  padding: 0;
+}
+
+.app-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  color: var(--text);
+  // Enhanced SaaS-style transparency with stunning glassmorphism
+  background: 
+    radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(16, 185, 129, 0.05) 0%, transparent 50%),
+    rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(40px) saturate(200%);
+  -webkit-backdrop-filter: blur(40px) saturate(200%);
+  border-radius: 16px;
+  box-shadow: 
+    0 0 0 1px rgba(0, 0, 0, 0.06),
+    0 20px 25px -5px rgba(0, 0, 0, 0.1),
+    0 10px 10px -5px rgba(0, 0, 0, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  overflow: hidden;
+  // Add subtle border glow for premium feel
+  position: relative;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.5) 0%,
+      rgba(255, 255, 255, 0.1) 50%,
+      rgba(255, 255, 255, 0.3) 100%
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0.6;
+  }
+  
+  &[data-theme="dark"] {
+    background: 
+      radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(16, 185, 129, 0.06) 0%, transparent 50%),
+      rgba(21, 32, 43, 0.85);
+    box-shadow: 
+      0 0 0 1px rgba(255, 255, 255, 0.12),
+      0 20px 25px -5px rgba(0, 0, 0, 0.5),
+      0 10px 10px -5px rgba(0, 0, 0, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    
+    &::before {
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.2) 0%,
+        rgba(255, 255, 255, 0.05) 50%,
+        rgba(255, 255, 255, 0.15) 100%
+      );
+      opacity: 0.4;
+    }
+  }
+}
+
+.app-content {
+  display: flex;
+  flex: 1;
+}
+
+.outlet-container {
+  display: flex;
+  flex: calc(100% - var(--code-modal-width));
+  position: relative;
+  min-width: $outlet-container-width;
+}
+
+.main-container {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - $header-height);
+  padding: 20px;
+  color: var(--text);
+}

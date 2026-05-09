@@ -1,0 +1,247 @@
+@use "../_variables" as *;
+
+.setting-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+
+  @media (max-width: $breakpoint-xs) {
+    width: 100%;
+    padding: 0;
+    border-bottom: 1px solid var(--border-weak);
+    gap: 0;
+  }
+}
+
+.setting-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: $header-height;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 20px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border-weak);
+  z-index: 10;
+
+  .sidebar-toggle-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+
+    &:hover {
+      background: var(--bg-op-dark-ultraweak);
+    }
+
+    svg {
+      min-width: 20px;
+      min-height: 20px;
+      fill: currentColor;
+    }
+
+    .open-sidebar-btn-icon {
+      opacity: 1;
+      position: absolute;
+      transition: opacity $transition-normal ease;
+    }
+
+    .close-sidebar-btn-icon {
+      opacity: 0;
+      position: absolute;
+      transition: opacity $transition-normal ease;
+      width: 32px;
+      height: 32px;
+    }
+
+    &.close-sidebar-btn {
+      .open-sidebar-btn-icon {
+        opacity: 0;
+      }
+      .close-sidebar-btn-icon {
+        opacity: 1;
+      }
+    }
+  }
+}
+
+.setting-body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  margin-top: $header-height;
+}
+
+.setting-content {
+  display: flex;
+  flex: 1;
+  justify-content: flex-start;
+  align-items: flex-start;
+  height: 100%;
+  padding: 32px;
+  padding-top: 36px;
+  background: var(--bg);
+  overflow-x: auto;
+
+  @include scrollbar;
+}
+
+.setting-sidebar {
+  min-width: 228px;
+  background: var(--bg);
+  border-right: 1px solid var(--border-weak);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: calc($header-height + 10px) 0;
+  gap: 10px;
+
+  .setting-sidebar-category {
+    width: 100%;
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg-op-dark-weak);
+    font-size: 16px;
+    font-weight: 500;
+
+    &.link {
+      cursor: pointer;
+      transition: background $transition-normal ease;
+      
+      &:hover {
+        background: var(--bg-op-dark-weak-hover);
+      }
+    }
+
+    .setting-sidebar-category-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      flex: 1;
+
+      img {
+        width: 32px;
+        height: 32px;
+      }
+
+      .oap-info {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex: 1;
+        min-width: 0;
+
+        .oap-name {
+          font-size: 14px;
+          font-weight: 500;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          flex: 1;
+        }
+
+        .oap-plan-badge {
+          font-size: 10px;
+          font-weight: 600;
+          color: var(--text-pri-blue);
+          background: var(--bg-op-blue-ultraweak);
+          padding: 2px 6px;
+          border-radius: 4px;
+          flex-shrink: 0;
+          text-transform: uppercase;
+          letter-spacing: 0.5px;
+        }
+      }
+    }
+  }
+
+  .setting-sidebar-item-wrap {
+    width: 100%;
+    padding: 0 10px;
+    border-radius: 8px;
+  }
+
+  .setting-sidebar-item {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+    font-size: 15px;
+    transition: background $transition-normal ease;
+
+    &.active {
+      background: var(--bg-op-blue-ultraweak);
+    }
+
+    &:hover {
+      background: var(--bg-op-dark-ultraweak);;
+    }
+  }
+
+  @media (max-width: $breakpoint-xs) {
+    width: 100%;
+    border: none;
+    flex-direction: row;
+    padding: $header-height 16px 0;
+    overflow-x: auto;
+    gap: 0;
+    position: sticky;
+    top: 0;
+    z-index: 9;
+
+    .setting-sidebar-category {
+      min-width: fit-content;
+      flex-shrink: 0;
+      border-radius: 8px;
+      padding: 8px 12px;
+
+      .setting-sidebar-category-left {
+        gap: 6px;
+
+        .oap-info {
+          .oap-name {
+            font-size: 14px;
+          }
+
+          .oap-details {
+            font-size: 11px;
+          }
+        }
+      }
+    }
+
+    .setting-sidebar-item-wrap {
+      padding: 0 4px;
+      min-width: fit-content;
+      flex-shrink: 0;
+
+      .setting-sidebar-item {
+        padding: 8px 12px;
+        font-size: 14px;
+      }
+    }
+  }
+
+  .setting-sidebar-version {
+    margin-top: auto;
+    padding: 12px 16px;
+    color: var(--text-weak);
+    font-size: 12px;
+    text-align: center;
+  }
+}

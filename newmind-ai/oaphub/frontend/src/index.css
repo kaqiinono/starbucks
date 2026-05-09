@@ -1,0 +1,132 @@
+:root {
+  /* Light theme variables */
+  /* 主色 - 蓝色系 */
+  --accent-primary: #1E40AF;      /* 深蓝色 */
+  --accent-secondary: #0891B2;    /* 青色 */
+  --accent-light: #3B82F6;        /* 浅蓝色 */
+  
+  /* 背景色 */
+  --bg-primary: #FFFFFF;          /* 纯白 */
+  --bg-secondary: #F4F4F5;        /* 极浅灰 */
+  --bg-tertiary: #E4E4E7;         /* 浅灰 */
+  
+  /* 文本色 */
+  --text-primary: #18181B;        /* 炭黑 */
+  --text-secondary: #3F3F46;      /* 深灰 */
+  --text-tertiary: #71717A;       /* 中灰 */
+  
+  /* 边框色 */
+  --border-primary: #E4E4E7;      /* 浅灰 */
+  --border-secondary: #D4D4D8;    /* 中浅灰 */
+  
+  /* 功能色 */
+  --success: #10B981;
+  --error: #EF4444;
+  --warning: #F59E0B;
+  --info: #3B82F6;
+  
+  /* 阴影（保持不变） */
+  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+[data-theme='dark'] {
+  /* Dark theme variables */
+  /* 主色 - 蓝色系（调亮以提高对比度） */
+  --accent-primary: #3B82F6;      /* 亮蓝色 - 提高对比度 */
+  --accent-secondary: #06B6D4;    /* 亮青色 - 提高对比度 */
+  --accent-light: #60A5FA;        /* 更亮的蓝色 */
+  
+  /* 背景色 */
+  --bg-primary: #18181B;          /* 炭黑 */
+  --bg-secondary: #27272A;        /* 深灰 */
+  --bg-tertiary: #3F3F46;         /* 中深灰 */
+  
+  /* 文本色 */
+  --text-primary: #F4F4F5;        /* 更亮的白色 */
+  --text-secondary: #E4E4E7;      /* 浅灰 */
+  --text-tertiary: #D4D4D8;       /* 更亮的中浅灰 */
+  
+  /* 边框色 */
+  --border-primary: #3F3F46;      /* 深灰 */
+  --border-secondary: #52525B;    /* 中深灰 */
+  
+  /* 功能色（调整以提高可见度） */
+  --success: #22C55E;             /* 更亮的绿色 */
+  --error: #F87171;               /* 更亮的红色 */
+  --warning: #FBBF24;             /* 更亮的黄色 */
+  --info: #60A5FA;                /* 更亮的蓝色 */
+  
+  /* 阴影（加深） */
+  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.3), 0 1px 2px 0 rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  font-size: 14px;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-secondary) var(--bg-secondary);
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--border-secondary);
+  border-radius: 4px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--text-tertiary);
+}

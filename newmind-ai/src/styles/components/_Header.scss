@@ -1,0 +1,390 @@
+@use "../_variables" as *;
+
+.outlet-container {
+  container-type: inline-size;
+  container-name: outlet-container;
+
+  > .app-header {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    transition: width $transition-normal ease, left $transition-normal ease;
+
+    &.sidebar-visible {
+      width: calc(100% + $sidebar-width);
+      left: -$sidebar-width;
+
+      @media (max-width: $breakpoint-m) {
+        width: 100%;
+        left: 0;
+      }
+    }
+  }
+}
+
+.app-header {
+  background: inherit;
+  z-index: $z-header;
+  position: relative;
+  // Add drag region for macOS window dragging (works with hiddenInset titlebar)
+  -webkit-app-region: drag;
+  
+  // Make interactive elements clickable
+  button, select, input, .model-select, .project-selector, .project-selector * {
+    -webkit-app-region: no-drag;
+  }
+  
+  // Header bottom divider line - stays below content
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      var(--border-weak) 20%,
+      var(--border-weak) 80%,
+      transparent 100%
+    );
+    opacity: 0.5;
+    z-index: 0; // Below content to prevent line from showing through components
+  }
+
+  [data-theme='dark'] {
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  &.sidebar-visible {
+    .menu-container {
+      position: static;
+    }
+  }
+
+  .header-content {
+    margin: 0 auto;
+    padding: 0 $page-h-padding;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    // Increased height for custom window controls
+    min-height: 52px;
+    padding-top: 8px; // Extra padding for window controls
+    position: relative;
+    z-index: 1; // Above divider line
+    // padding-right: 80px; // REMOVED: No longer needed with Flexbox
+    
+    // Left side: Sidebar toggle + Model selector
+    .left-side {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+      min-width: fit-content;
+      z-index: 2; // Above center content
+    }
+
+    // Center: Project selector - absolutely positioned for precise centering
+    .center-side {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%); // Center horizontally
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-width: $chat-width; // Match chat container width (840px)
+      width: fit-content;
+      z-index: 1; // Below left/right sides
+    }
+
+    // Right side: Update button + Settings button
+    .right-side {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      margin-left: auto;
+      z-index: 2; // Above center content
+
+      @media (max-width: $breakpoint-s) {
+        display: none;
+      }
+
+      .update-progress-text {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: var(--text-light);
+        font-size: 12px;
+        text-shadow: 0 0 2px var(--shadow);
+      }
+
+      .update-btn-container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        gap: 16px;
+      }
+
+      .update-version-text {
+        font-size: 16px;
+        color: var(--text-weak);
+        white-space: nowrap;
+      }
+
+      .update-btn.downloading {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        padding: 7px 24px;
+      }
+
+      .update-btn-wrap {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .update-btn {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border: 2px solid var(--border-weak);
+        gap: 16px;
+        padding: 6px 10px;
+        font-size: 12px;
+
+        & > div {
+          display: flex;
+          gap: 8px;
+        }
+
+        .update-btn-downloading {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-direction: column;
+          gap: 6px;
+        }
+
+        .update-progress-container {
+          width: 100%;
+          height: 2px;
+          position: relative;
+          background-color: var(--bg-op-dark-strong);
+          border-radius: 10px;
+          overflow: hidden;
+        }
+
+        .update-progress-bar {
+          height: 100%;
+          background-color: var(--bg-inverted-op-dark-mediumweak);
+          transition: width 0.3s ease;
+        }
+
+        .update-btn-wrap {
+          display: flex;
+          align-items: center;
+        }
+
+        .update-btn-icon {
+          font-size: 20px;
+          width: 20px;
+          height: 20px;
+        }
+
+        .update-btn-text {
+          font-size: 14px;
+          color: var(--text);
+          display: flex;
+          align-items: center;
+          gap: 4px;
+          line-height: 20px;
+        }
+
+        .update-btn-downloading-text {
+          display: flex;
+          align-items: center;
+          gap: 30px;
+          font-size: 12px;
+          color: var(--text);
+          line-height: 20px;
+        }
+
+        .update-btn-install-text {
+          color: var(--text-pri-blue);
+        }
+      }
+    }
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .menu-btn, .help-btn, .settings-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+    &:hover {
+      background: var(--bg-op-dark-ultraweak);
+      transform: scale(1.05);
+    }
+
+    &:active {
+      transform: scale(0.95);
+    }
+
+    &:focus {
+      outline: none;
+    }
+
+    svg {
+      min-width: 20px;
+      min-height: 20px;
+      fill: currentColor;
+    }
+
+    .open-sidebar-btn-icon,
+    .close-sidebar-btn-icon {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      transition: opacity $transition-normal ease;
+      width: 24px;
+      height: 24px;
+    }
+
+    .open-sidebar-btn-icon {
+      opacity: 1;
+    }
+
+    .close-sidebar-btn-icon {
+      opacity: 0;
+    }
+  }
+
+  .close-sidebar-btn {
+    .open-sidebar-btn-icon {
+      opacity: 0;
+    }
+    .close-sidebar-btn-icon {
+      opacity: 1;
+    }
+  }
+
+  .help-btn, .settings-btn {
+    color: var(--text-weak);
+
+    &:hover {
+      color: var(--text);
+    }
+  }
+
+  .header-memory-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border: 1px solid var(--border-weak);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-weak);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+    -webkit-app-region: no-drag;
+
+    svg {
+      flex-shrink: 0;
+      stroke-width: 2;
+    }
+
+    &:hover {
+      background: var(--bg-ultraweak);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    &.active {
+      background: var(--bg-pri-blue-op-light, rgba(24, 144, 255, 0.12));
+      border-color: var(--bg-pri-blue);
+      color: var(--bg-pri-blue);
+    }
+  }
+
+  // Project selector - center position with refined styling
+  .project-selector {
+    .project-select-button {
+      height: 36px; // Match model selector height
+      padding: 0 12px 0 16px;
+      background: var(--bg-weak);
+      border: 1.5px solid var(--border-weak) !important; // Slightly thicker for better definition
+      border-radius: 10px; // Softer, more modern corners
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+
+      &:hover {
+        background: var(--bg-op-dark-ultraweak);
+        border-color: var(--border) !important; // Darker border on hover
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+        transform: translateY(-0.5px); // Subtle lift effect
+      }
+
+      &[data-state="open"] {
+        background: var(--bg-op-dark-ultraweak);
+        border-color: var(--text-pri-blue) !important; // Blue accent when open
+        box-shadow: 0 0 0 3px rgba(24, 144, 255, 0.1); // Soft focus ring
+      }
+
+      // Dropdown arrow
+      svg {
+        opacity: 0.5;
+        transition: all 0.2s ease;
+      }
+
+      &:hover svg {
+        opacity: 0.8; // Increased opacity on hover
+      }
+      
+      &[data-state="open"] svg {
+        opacity: 1;
+        transform: rotate(180deg); // Rotate arrow when open
+      }
+    }
+  }
+}
+
+@container outlet-container (max-width: #{$breakpoint-s}) {
+  .outlet-container {
+    .app-header {
+      .header-content {
+        .right-side {
+          display: none;
+        }
+      }
+    }
+  }
+}

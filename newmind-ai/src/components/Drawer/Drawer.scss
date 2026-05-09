@@ -1,0 +1,155 @@
+@use "../../styles/_variables" as *;
+
+.drawer-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: $z-drawer;
+  pointer-events: none;
+
+  > * {
+    pointer-events: auto;
+  }
+}
+
+.drawer-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  animation: fadeIn 0.3s ease-out;
+  
+  @media (prefers-color-scheme: dark) {
+    background: rgba(0, 0, 0, 0.7);
+  }
+}
+
+.drawer {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--bg);
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+  overflow-y: auto;
+  overflow-x: hidden;
+  
+  &.drawer-right {
+    animation: slideInRight 0.3s ease-out;
+  }
+  
+  &.drawer-left {
+    animation: slideInLeft 0.3s ease-out;
+  }
+
+  &.drawer-fullscreen {
+    left: 0;
+    right: 0;
+    width: 100% !important;
+    animation: fadeIn 0.2s ease-out;
+    display: flex;
+    flex-direction: column;
+  }
+
+  @media (max-width: $breakpoint-m) {
+    width: 100% !important;
+    max-width: none !important;
+  }
+}
+
+// Fullscreen drawer header - matches main app header height
+.drawer-fullscreen-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 56px;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--border-weak);
+  background: var(--bg);
+  flex-shrink: 0;
+  -webkit-app-region: drag; // Allow dragging from drawer header
+}
+
+.drawer-header-extra {
+  flex-shrink: 0;
+  margin-left: auto;
+  margin-right: 12px;
+  -webkit-app-region: no-drag; // Content should be interactive
+}
+
+// Close button - modern X icon in top right
+.drawer-close-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  color: var(--text-weak);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  -webkit-app-region: no-drag; // Ensure clickable
+
+  &:hover {
+    background: var(--bg-op-dark-ultraweak);
+    color: var(--text);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  svg {
+    flex-shrink: 0;
+  }
+}
+
+// Drawer title - positioned on left
+.drawer-fullscreen-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0;
+  flex: 1;
+}
+
+.drawer-fullscreen-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}

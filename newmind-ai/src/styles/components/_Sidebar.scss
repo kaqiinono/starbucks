@@ -1,0 +1,59 @@
+@use "../_variables" as *;
+
+.sidebar {
+  flex: 1;
+  border-radius: 12px;
+  overflow: hidden;
+  max-width: 768px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  padding: 24px 16px;
+  transform: translateX(50px);
+  opacity: 0;
+  flex: 0;
+  width: 0;
+  margin: 0;
+  
+  .sidebar-content {
+    height: 100%;
+    border-radius: 12px;
+    background: var(--bg);
+    border: 1.5px solid var(--border-weak);
+    box-shadow: 
+      0 2px 8px rgba(0, 0, 0, 0.04),
+      0 1px 2px rgba(0, 0, 0, 0.02),
+      0 0 0 1px rgba(0, 0, 0, 0.02);
+  }
+
+  &.visible {
+    transform: translateX(0);
+    opacity: 1;
+    flex: 1;
+    width: auto;
+    margin: 0 15px;
+  }
+} 
+
+.toggle-sidebar-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  &:hover {
+    background: var(--bg-btn-hover);
+    transform: scale(1.05);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+  
+  svg {
+    fill: var(--stroke-extremestrong);
+  }
+} 

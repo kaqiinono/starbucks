@@ -1,0 +1,220 @@
+{
+  "$schema": "https://raw.githubusercontent.com/electron-userland/electron-builder/master/packages/app-builder-lib/scheme.json",
+  "appId": "com.newmind.ai",
+  "productName": "NewMind AI",
+  "copyright": "Copyright © 2025 NewMind AI. All rights reserved.",
+  "asar": true,
+  "npmRebuild": false,
+  "afterPack": "./scripts/afterPack.cjs",
+  "artifactName": "${productName}-${version}-${os}-${arch}.${ext}",
+  "protocols": {
+    "name": "newmind",
+    "schemes": [
+      "newmind"
+    ]
+  },
+  "electronLanguages": ["en", "zh-CN"],
+  "publish": [],
+  "asarUnpack": [
+    "**/*.node"
+  ],
+  "directories": {
+    "output": "release/${version}"
+  },
+  "files": [
+    "dist-electron",
+    "dist",
+    "prebuilt/**/*"
+  ],
+  "mac": {
+    "identity": null,
+    "target": [
+      {
+        "target": "dmg",
+        "arch": ["arm64", "x64"]
+      },
+      {
+        "target": "zip",
+        "arch": ["arm64", "x64"]
+      }
+    ],
+    "hardenedRuntime": true,
+    "gatekeeperAssess": false,
+    "darkModeSupport": true,
+    "extendInfo": {
+      "NSMicrophoneUsageDescription": "Microphone access may be used by NewMind AI plugins, such as Jitsi video conferencing.",
+      "NSCameraUsageDescription": "Camera access may be used by NewMind AI plugins, such as Jitsi video conferencing.",
+      "NSFocusStatusUsageDescription": "Focus status is used by NewMind AI to determine whether to send notifications or not.",
+      "NSAppleEventsUsageDescription": "need this permission to execute some functions",
+      "com.apple.security.cs.allow-jit": true,
+      "com.apple.security.cs.allow-unsigned-executable-memory": true,
+      "com.apple.security.cs.allow-dyld-environment-variables": true,
+      "com.apple.security.temporary-exception.files.absolute-path.read-write": true,
+      "com.apple.security.temporary-exception.files.home-relative-path.read-write": true
+    },
+    "extraResources": [
+      {
+        "from": "bin/node/darwin-${arch}/",
+        "to": "node/",
+        "filter": ["**/*"]
+      },
+      {
+        "from": "bin/uv/darwin-${arch}/",
+        "to": "uv/",
+        "filter": [
+          "uv",
+          "uvx"
+        ]
+      },
+      {
+        "from": "bin/python/darwin-${arch}/",
+        "to": "python/",
+        "filter": ["**/*"]
+      }
+    ]
+  },
+  "win": {
+    "icon": "public/icon.png",
+    "signAndEditExecutable": false,
+    "target": [
+      {
+        "target": "nsis",
+        "arch": ["x64"]
+      },
+      {
+        "target": "portable",
+        "arch": ["x64"]
+      }
+    ],
+    "extraResources": [
+      {
+        "from": "bin/node/win-x64/",
+        "to": "node/",
+        "filter": [
+          "node.exe",
+          "npx.cmd",
+          "npm.cmd",
+          "node_modules/**/*"
+        ]
+      },
+      {
+        "from": "bin/uv/win-x64/",
+        "to": "uv/",
+        "filter": [
+          "uv.exe",
+          "uvx.exe"
+        ]
+      },
+      {
+        "from": "bin/python/win-x64/",
+        "to": "python/",
+        "filter": ["**/*"]
+      },
+      {
+        "from": "mcp-host",
+        "to": "mcp-host",
+        "filter": [
+          "**/*",
+          "!.venv/**/*",
+          "!logs/**/*",
+          "!tests/**/*",
+          "!.github/**/*",
+          "!.vscode/**/*",
+          "!*.env",
+          "!command_alias.json",
+          "!oap_httpd.json",
+          "!mcp_config.json",
+          "!model_config.json"
+        ]
+      }
+    ]
+  },
+  "linux": {
+    "target": ["AppImage"],
+    "asarUnpack": ["**/*.node"],
+    "executableName": "newmind",
+    "desktop": {
+      "entry": {
+        "MimeType": "x-scheme-handler/newmind;"
+      }
+    },
+    "extraResources": [
+      {
+        "from": "bin/uv/linux-x64/",
+        "to": "uv/",
+        "filter": [
+          "uv",
+          "uvx"
+        ]
+      },
+      {
+        "from": "bin/python/linux-x64",
+        "to": "python",
+        "filter": [
+          "**/*",
+          "!lib/libpython3.12.so"
+        ]
+      },
+      {
+        "from": "mcp-host",
+        "to": "mcp-host",
+        "filter": [
+          "**/*",
+          "!.venv/**/*",
+          "!logs/**/*",
+          "!tests/**/*",
+          "!.github/**/*",
+          "!.vscode/**/*",
+          "!*.env",
+          "!command_alias.json",
+          "!oap_httpd.json",
+          "!mcp_config.json",
+          "!model_config.json"
+        ]
+      }
+    ]
+  },
+  "nsis": {
+    "oneClick": false,
+    "perMachine": false,
+    "allowToChangeInstallationDirectory": true,
+    "deleteAppDataOnUninstall": true,
+    "artifactName": "${productName}-${version}-win-${arch}-setup.${ext}"
+  },
+  "portable": {
+    "artifactName": "${productName}-${version}-win-${arch}-portable.${ext}"
+  },
+  "extraResources": [
+    {
+      "from": "prebuilt",
+      "to": "prebuilt",
+      "filter": ["**/*"]
+    },
+    {
+      "from": "public/image",
+      "to": "image",
+      "filter": ["**/*"]
+    }
+  ],
+  "dmg": {
+    "title": "NewMind AI ${version}",
+    "background": null,
+    "window": {
+      "width": 540,
+      "height": 380
+    },
+    "contents": [
+      {
+        "x": 144,
+        "y": 150,
+        "type": "file"
+      },
+      {
+        "x": 396,
+        "y": 150,
+        "type": "link",
+        "path": "/Applications"
+      }
+    ]
+  }
+}
